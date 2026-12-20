@@ -5,47 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delete your account - Data Dwellers</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #0b0814; color: #ece8f6; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-  h1 { font-size: 30px; margin: 0 0 4px; color: #ffffff; }
-  h2 { font-size: 18px; margin: 34px 0 8px; color: #a78bfa; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
-  p, li { color: #d9d4ea; }
-  ul { padding-left: 22px; }
-  a { color: #a78bfa; }
-  .meta { color: #9d96b8; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-bottom: 26px; }
-  .card { display: block; background: #130f20; border: 1.5px solid #2f2354; border-radius: 10px; padding: 16px 18px; margin: 12px 0; text-decoration: none; color: #ece8f6; }
-  .card:hover { border-color: #8b5cf6; }
-  nav { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; margin-bottom: 28px; }
-  nav a { margin-right: 16px; }
+  :root {
+    --bg: #0b0814; --card: #130f20; --border: #2f2354; --text: #ece8f6;
+    --muted: #9d96b8; --accent: #a78bfa; --cyan: #b3edf9; --danger: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  .tag { font-family: Consolas, Menlo, monospace; color: var(--accent); font-size: 14px; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  h2 { font-size: 20px; margin: 0 0 12px; color: var(--cyan); font-family: Consolas, Menlo, monospace; }
+  p, li { color: var(--text); }
+  .lead { color: var(--muted); margin-bottom: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+  }
+  .card.warn { border-color: var(--danger); }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  code {
+    font-family: Consolas, Menlo, monospace; background: #0d0918;
+    border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; color: var(--cyan);
+  }
+  a { color: var(--accent); }
+  .foot { color: var(--muted); font-size: 14px; margin-top: 28px; }
 </style>
 </head>
 <body>
 <main>
-<nav><a href="index.html">Data Dwellers</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="delete-account.html">Delete account</a></nav>
-<h1>Delete your account</h1>
-<div class="meta">Data Dwellers</div>
-<p>You can delete your Data Dwellers account and the data that goes with it at any time. There are two ways to do it.</p>
-<h2>Option 1: in the app</h2>
-<ul>
-<li>Open the Dweller tab.</li>
-<li>Scroll to the settings list at the bottom.</li>
-<li>Tap Delete account and confirm.</li>
-</ul>
-<p>Your account is deleted right away.</p>
-<h2>Option 2: by email</h2>
-<p>If you cannot open the app, email <a href="mailto:datadwellers.support@gmail.com?subject=Delete%20my%20Data%20Dwellers%20account">datadwellers.support@gmail.com</a> with the subject "Delete my Data Dwellers account". Send it from the email address you signed up with, so we can confirm the account is yours. Include your username. We will delete the account within 30 days and email you when it is done.</p>
-<h2>What is deleted</h2>
-<ul>
-<li>Your account, email address and username</li>
-<li>Your profile, avi, banner, bio and tags</li>
-<li>Your posts and replies, and any photos attached to them</li>
-<li>The SSD cards you gave and received, and your block list</li>
-<li>Your status, your notifications, and the private messages you sent and received, and your reactions</li>
-<li>Your friend requests and friendships</li>
-</ul>
-<h2>What we may keep</h2>
-<p>Records of reports sent about content, including a copy of the reported text, may be kept when we need them for safety, legal reasons or to stop repeat abuse. Bug reports you sent are kept, but without any link to your account. Copies in backups are removed as the backups expire.</p>
+  <div class="tag">&gt; data dwellers / delete-account</div>
+  <h1>Delete your Data Dwellers account</h1>
+  <p class="lead">
+    Data Dwellers is a forum app for people in the data field, developed by Suijin.
+    This page explains how to delete your account and what happens to your data.
+  </p>
+
+  <section class="card">
+    <h2>option 1: delete it in the app</h2>
+    <p>This is the fastest way. Your account is deleted immediately.</p>
+    <ol>
+      <li>Open Data Dwellers and sign in.</li>
+      <li>Open the <strong>Mainframe</strong> (the terminal icon at the top of the Home screen).</li>
+      <li>Go to the <code>/system</code> tab.</li>
+      <li>Scroll to the bottom, under <strong>session</strong>, and tap <strong>delete account</strong>.</li>
+      <li>Read the warning and tap <strong>Continue</strong>, then follow the on-screen confirmation.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>option 2: ask by email</h2>
+    <p>
+      If you can no longer use the app (for example, you uninstalled it or lost your phone),
+      email us and we will delete the account for you.
+    </p>
+    <ol>
+      <li>Send an email to <a href="mailto:datadwellers.support@gmail.com?subject=Delete%20my%20Data%20Dwellers%20account">datadwellers.support@gmail.com</a>
+          with the subject <code>Delete my Data Dwellers account</code>.</li>
+      <li>Send it from the email address you signed up with, and include your username.
+          This lets us confirm the account is yours.</li>
+      <li>We will delete the account and reply to confirm. We complete deletion requests within 30 days, and usually much sooner.</li>
+    </ol>
+    <p>Please do not send your password. We will never ask for it.</p>
+  </section>
+
+  <section class="card warn">
+    <h2>what gets deleted</h2>
+    <p>Deleting your account permanently removes:</p>
+    <ul>
+      <li>your profile (username, bio, tags, status, avatar and banner)</li>
+      <li>your posts and replies</li>
+      <li>the photos you uploaded</li>
+      <li>your SSD cards (given and received)</li>
+      <li>your private messages and friend connections</li>
+      <li>your blocks, notification settings and push notification tokens</li>
+      <li>your login (email and password)</li>
+    </ul>
+    <p>This cannot be undone.</p>
+  </section>
+
+  <section class="card">
+    <h2>what we keep</h2>
+    <p>
+      Reports about content or behavior (for example, a report you made, or a report made about you)
+      are kept as a safety record so we can protect other people. When an account is deleted,
+      the link to that person is removed. Only the saved copy of the reported text stays,
+      and it is no longer connected to your account. Bug reports you sent are kept the same way.
+    </p>
+  </section>
+
+  <p class="foot">
+    See also the <a href="privacy.html">Privacy Policy</a>.
+    Questions? Email <a href="mailto:datadwellers.support@gmail.com">datadwellers.support@gmail.com</a>.
+  </p>
 </main>
 </body>
 </html>
