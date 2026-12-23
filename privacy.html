@@ -31,7 +31,7 @@
 <ul>
 <li>Account information: your email address, your username and your password. Your password is stored by our sign-in provider as a secure hash, so we cannot see it.</li>
 <li>Profile: an optional profile picture, banner picture, short bio and interest tags, if you choose to add them.</li>
-<li>Content: the posts and replies you write, and the topics you choose.</li>
+<li>Content: the posts and replies you write, any pictures you attach to them, and the topics you choose.</li>
 <li>Friends: the friend requests you send and receive, and who your friends are.</li>
 <li>Activity: the SSD cards you give and receive, the people you block, and the reports you send.</li>
 <li>Status: the status you choose (Online, Busy, Away or Invisible) and an optional short note, such as &quot;debugging&quot;. Only your friends can see them. If you choose Invisible, or the app is closed, your friends see you as offline and cannot see your note. We do not show anyone when you were last online.</li>
@@ -39,9 +39,10 @@
 <li>Messages: the private messages you send to your friends (endpoints), and whether they have been read. Messages are stored on our servers and are not end-to-end encrypted. Only you and the person you wrote to can see a conversation in the app. We do not read private messages, except one that you report, or where we need to for safety, to enforce our rules or because the law requires it. You can also react to a message with one of six emoji. Reactions are stored with the message and only the two of you can see them.</li>
 <li>Online count: while the app is open, it tells our server that someone is online, with nothing that identifies you, so the app can show how many people are online. If you set your status to Invisible, it stops.</li>
 <li>Bug reports and feedback: if you use the bug button, the message you write, the kind of report, your username, the app version, the screen you were on, and your phone model and operating system version. We never include your password or private messages. We keep bug reports so we can fix problems. If you delete your account, we keep the report but remove its link to your account.</li>
+<li>Push notifications: if you allow notifications, a push token that identifies your phone to the notification service, the type of phone (Android or iPhone), and which kinds of notification you have switched on. A notification can show another member's username, but never the text of a message. You can switch notifications off in the app or in your phone settings. Signing out removes the token for that phone, and deleting your account removes all of them.</li>
 <li>Technical data: your IP address, device type and app logs, created by our hosting providers to run and protect the service.</li>
 </ul>
-<p>We do not ask for your location, contacts or real name. We do not use advertising or analytics trackers. When you choose a profile picture, the app opens your photo gallery so you can pick one photo. It does not read your other photos.</p>
+<p>We do not ask for your location, your phone's contact list or your real name. We do not use advertising or analytics trackers. When you add a profile picture, banner or post picture, the app opens your photo gallery so you can choose. It only uploads the pictures you pick.</p>
 <p>The News screen loads headlines from public feeds run by other companies (dbt Labs, Databricks, Medium and Hacker News). Those sites can see your IP address when your phone asks for their feed, and when you open an article you leave Data Dwellers and their own privacy policies apply.</p>
 <h2>How we use it</h2>
 <ul>
@@ -52,19 +53,20 @@
 <li>To follow the law.</li>
 </ul>
 <h2>What other members can see</h2>
-<p>Other members can see your username, your profile picture, banner, bio and tags, your posts and replies, and how many SSD cards a post or reply has. Friend requests and your list of friends are visible only to you and the other person involved; we do not show them to anyone else. Your status and note are visible only to your friends, and you can change that in Settings so nobody sees them, in which case everyone sees you as offline. Your private messages are visible only to you and the person you sent them to. If you unpair or block someone, your chat with them is hidden for both of you. We never show your email address to other members. Please do not put personal details in your username, posts or profile picture.</p>
+<p>Other members can see your username, your profile picture, banner, bio and tags, your posts and replies and the pictures in them, and how many SSD cards a post or reply has. Friend requests and your list of friends are visible only to you and the other person involved; we do not show them to anyone else. Your status and note are visible only to your friends, and you can change that in Settings so nobody sees them, in which case everyone sees you as offline. Your private messages are visible only to you and the person you sent them to. If you unpair or block someone, your chat with them is hidden for both of you. We never show your email address to other members. Uploaded pictures have their own web address, and anyone who has that address can open the picture. Please do not put personal details in your username, posts or profile picture.</p>
 <h2>Who we share it with</h2>
 <p>We use service providers to run Data Dwellers. They may only use your information to provide their service to us.</p>
 <ul>
-<li>Supabase: stores our database, handles sign-in, and stores profile pictures.</li>
+<li>Supabase: stores our database, handles sign-in, and stores uploaded pictures.</li>
 <li>Our email sending service: sends account emails.</li>
+<li>Expo and Google (Firebase Cloud Messaging): deliver push notifications to your phone.</li>
 <li>Apple and Google: distribute the app through their stores.</li>
 </ul>
 <p>We may also share information if the law requires it, or to protect people from harm. If Data Dwellers is ever sold or merged with another service, your information may transfer to the new owner, and we will tell you.</p>
 <h2>Reports and safety</h2>
-<p>When you report a post, reply, private message or person, we keep your report and a copy of what was reported (for a message, that message, a few lines before it and its reactions; for a person, their username, bio, tags and picture links), so we can review it and keep a record. We do not tell the reported person who reported them. We may keep these records after content or accounts are deleted when we need them for safety, legal reasons or to stop repeat abuse. When our team removes a post or reply for breaking the rules, it is hidden from everyone, and we keep it in our records with the reason and when it happened. The author is told in the app. Only our admins can see reports, removed content and bug reports.</p>
+<p>When you report a post, reply, private message or person, we keep your report and a copy of what was reported (for a message, that message, a few lines before it and its reactions; for a person, their username, bio, tags and picture links), so we can review it and keep a record. We do not tell the reported person who reported them. We may keep these records after content or accounts are deleted when we need them for safety, legal reasons or to stop repeat abuse. When our team removes a post or reply for breaking the rules, it is hidden in the app, and we keep it, including any pictures, in our records with the reason and when it happened. The author is told in the app. Only our admins can see reports, removed content and bug reports.</p>
 <h2>How long we keep it</h2>
-<p>We keep your information while your account is active. When you delete your account, we delete your profile, posts, replies, profile and banner pictures, SSD cards, notifications, status, messages you sent and received, your reactions, blocks, friend requests and friendships. Copies in backups are removed as the backups expire. Bug reports are kept without a link to your account.</p>
+<p>We keep your information while your account is active. When you delete your account, we delete your profile, posts, replies, profile and banner pictures, the pictures in your posts and replies, push tokens and notification settings, SSD cards, notifications, status, messages you sent and received, your reactions, blocks, friend requests and friendships. Copies in backups are removed as the backups expire. Bug reports are kept without a link to your account.</p>
 <h2>Your choices and rights</h2>
 <ul>
 <li>You can change or remove your profile picture, banner, bio and tags in the app.</li>
