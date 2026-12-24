@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Data Dwellers</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#0b0814; color:#ece8f6; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  main { max-width:340px; margin:24px; padding:28px; background:#130f20; border:1px solid #2f2354;
+         border-radius:14px; line-height:1.6; }
+  h1 { margin:0 0 12px; font-size:18px; color:#a78bfa; }
+  p { margin:0; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">&gt; email confirmed</h1>
+  <p id="text">you're all set. close this page, open Data Dwellers and log in.</p>
+</main>
+<script>
+  // Supabase adds "error=..." to the address when a link was already used or has expired.
+  if (/error/.test(location.hash + location.search)) {
+    document.getElementById('title').textContent = '> link already used or expired';
+    document.getElementById('text').textContent =
+      'open Data Dwellers and try logging in. your email may already be confirmed.';
+  }
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
